@@ -1,0 +1,6 @@
+{
+  "key.autobuild.gui": "Open AutoBuild menu",
+  "key.autobuild.pause": "Pause / resume building",
+  "key.autobuild.panic": "Panic stop",
+  "key.category.autobuild.main": "AutoBuild"
+}
