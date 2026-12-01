@@ -447,7 +447,7 @@ public final class BuildScreen extends Screen {
         int gy1 = top;
         int gy2 = bottom;
         c.fill(gx1, gy1, gx2, gy2, PANEL2);
-        c.drawBorder(gx1, gy1, gx2 - gx1, gy2 - gy1, PANEL3);
+        border(c, gx1, gy1, gx2 - gx1, gy2 - gy1, PANEL3);
         if (plan == null) {
             c.drawCenteredTextWithShadow(textRenderer, Text.literal("Belum ada schematic"),
                     (gx1 + gx2) / 2, (gy1 + gy2) / 2, DIM);
@@ -539,7 +539,7 @@ public final class BuildScreen extends Screen {
         c.fill(px, py, px + pw, py + ph, PANEL);
         c.fill(px, py, px + pw, py + 16, PANEL3);
         c.fill(px, py + 16, px + pw, py + 17, ACCENT);
-        c.drawBorder(px, py, pw, ph, 0xFF2A3541);
+        border(c, px, py, pw, ph, 0xFF2A3541);
     }
 
     @Override
@@ -641,6 +641,14 @@ public final class BuildScreen extends Screen {
     }
 
     // ---------------------------------------------------------------- widget bantu
+
+    /** Garis tepi 1 piksel dari fill (tidak memakai fungsi border bawaan DrawContext). */
+    private static void border(DrawContext c, int x, int y, int w, int h, int color) {
+        c.fill(x, y, x + w, y + 1, color);
+        c.fill(x, y + h - 1, x + w, y + h, color);
+        c.fill(x, y, x + 1, y + h, color);
+        c.fill(x + w - 1, y, x + w, y + h, color);
+    }
 
     private ButtonWidget toggle(int x, int y, int w, int h, String name, BooleanSupplier get, Consumer<Boolean> set) {
         final ButtonWidget[] ref = new ButtonWidget[1];
